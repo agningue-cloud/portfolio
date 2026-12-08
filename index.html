@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // runs before the page is drawn: turn on animations and apply the saved theme
+    document.documentElement.classList.add("js");
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") === "light" ? "light" : "dark";
+    } catch (e) { document.documentElement.dataset.theme = "dark"; }
+  </script>
+  <title>Ali Code | Portfolio</title>
+
+  <!-- Fonts: K2D (logo) and Inter (links + button) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=K2D:wght@300;500;600;700;800&family=Roboto:wght@300&display=swap" rel="stylesheet" />
+
+  <!-- Icons: Remix Icon (4.6.0 or newer is needed for the Figma icon) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <nav class="nav">
+      <a href="#home" class="nav__logo">Ali Code</a>
+
+      <!-- Everything inside nav__menu is one row on laptops and
+           a dropdown panel on phones and tablets (see the CSS) -->
+      <div class="nav__menu" id="nav-menu">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link active">HOME</a></li>
+          <li><a href="#projects" class="nav__link">PROJECTS</a></li>
+          <li><a href="#about" class="nav__link">ABOUT</a></li>
+          <li><a href="#contact" class="nav__link">CONTACT</a></li>
+        </ul>
+
+        <div class="nav__theme">
+          <span>LIGHT</span>
+          <button class="nav__switch" id="theme-toggle" role="switch" aria-checked="true" aria-label="Dark mode"></button>
+          <span>DARK</span>
+        </div>
+
+        <a href="#contact" class="nav__cta nav__cta--menu">Contact Me</a>
+      </div>
+
+      <!-- Shown only on tablets (a second Contact Me that stays in the bar) -->
+      <a href="#contact" class="nav__cta nav__cta--bar">Contact Me</a>
+
+      <!-- Hamburger button (phones and tablets) -->
+      <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HOME ================= -->
+    <section id="home" class="home">
+
+      <!-- name (put your first name on line 1 and last name on line 2) -->
+      <h1 class="home__title" data-reveal="up">Ali<br />Code</h1>
+
+      <!-- tagline with the thin vertical line -->
+      <p class="home__tagline" data-reveal="up" style="--delay: 250ms">
+        I’m a computer science student and I build this portfolio for my project.
+      </p>
+
+      <!-- thin magenta curves around the orb -->
+      <svg class="home__curves" viewBox="0 0 1440 1024" data-reveal="fade" style="--delay: 800ms" aria-hidden="true">
+        <path d="M788 570 C 680 630, 600 760, 620 920 C 625 970, 640 1000, 652 1024" />
+        <path d="M1098 510 C 1230 560, 1345 690, 1328 917" />
+      </svg>
+
+      <!-- the glossy orbs -->
+      <div class="home__orb" data-reveal="orb" data-float style="--delay: 100ms" aria-hidden="true"></div>
+      <div class="home__orb-mini" data-reveal="orb" data-float style="--delay: 600ms; --float: 22" aria-hidden="true"></div>
+
+      <!-- CV download button (put your résumé PDF in the project folder) -->
+      <a href="cv.pdf" class="home__cv" data-reveal="zoom" style="--delay: 500ms" download>
+        <i class="ri-download-2-line"></i>
+        <span>cv</span>
+      </a>
+
+      <!-- social icons -->
+      <ul class="home__social">
+        <li data-reveal="right" style="--delay: 700ms; --i: 0"><a href="https://github.com/" aria-label="GitHub" target="_blank" rel="noopener"><i class="ri-github-fill"></i></a></li>
+        <li data-reveal="right" style="--delay: 700ms; --i: 1"><a href="https://instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><i class="ri-instagram-line"></i></a></li>
+        <li data-reveal="right" style="--delay: 700ms; --i: 2"><a href="https://linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="ri-linkedin-box-fill"></i></a></li>
+        <li data-reveal="right" style="--delay: 700ms; --i: 3"><a href="https://figma.com/" aria-label="Figma" target="_blank" rel="noopener"><i class="ri-figma-fill"></i></a></li>
+      </ul>
+
+    </section>
+
+    <!-- divider between sections: seven dots light up like the skill levels -->
+    <div class="seam" data-reveal="seam" aria-hidden="true">
+      <div class="seam__inner">
+        <span class="seam__line seam__line--l"></span>
+        <span class="seam__dot" style="--i: 0"></span>
+        <span class="seam__dot" style="--i: 1"></span>
+        <span class="seam__dot" style="--i: 2"></span>
+        <span class="seam__dot" style="--i: 3"></span>
+        <span class="seam__dot" style="--i: 4"></span>
+        <span class="seam__dot" style="--i: 5"></span>
+        <span class="seam__dot" style="--i: 6"></span>
+        <span class="seam__line seam__line--r"></span>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="about">
+
+      <!-- background decoration (screen readers skip these) -->
+      <div class="about__glow about__glow--left" data-reveal="fade" aria-hidden="true"></div>
+      <div class="about__glow about__glow--right" data-reveal="fade" aria-hidden="true"></div>
+      <span class="about__dots" data-reveal="fade" style="--delay: 600ms" aria-hidden="true"></span>
+
+      <!-- your photo (img/about.jpg). Describe the photo in alt for screen readers. -->
+      <div class="about__photo" data-reveal="zoom" style="--delay: 150ms">
+        <img class="about__img" src="img/about.jpg" alt="Photo of Your Name" />
+      </div>
+      <div class="about__orb" data-reveal="orb" data-float style="--delay: 650ms; --float: 18" aria-hidden="true"></div>
+
+      <h2 class="about__title" data-split>About me</h2>
+
+      <!-- magenta arrow next to the title -->
+      <svg class="about__arrow" viewBox="0 0 144 70" data-reveal="left" style="--delay: 500ms" aria-hidden="true">
+        <path d="M0 35H136" />
+        <path d="M106 5L136 35L106 65" />
+      </svg>
+
+      <p class="about__text" data-reveal="up" style="--delay: 250ms">
+        Hi, I’m Ali , a computer science student who likes turning ideas into programs that actually work. I build with Python and the web: HTML, CSS and JavaScript for what you see, and Python, data structures and algorithms for the logic behind it. I care about clean, readable code and pages that look good on every screen, and I’m always learning something new.
+      </p>
+
+      <a href="#contact" class="about__cta" data-reveal="zoom" style="--delay: 450ms">Contact Me</a>
+
+    </section>
+
+    <!-- divider between sections: seven dots light up like the skill levels -->
+    <div class="seam" data-reveal="seam" aria-hidden="true">
+      <div class="seam__inner">
+        <span class="seam__line seam__line--l"></span>
+        <span class="seam__dot" style="--i: 0"></span>
+        <span class="seam__dot" style="--i: 1"></span>
+        <span class="seam__dot" style="--i: 2"></span>
+        <span class="seam__dot" style="--i: 3"></span>
+        <span class="seam__dot" style="--i: 4"></span>
+        <span class="seam__dot" style="--i: 5"></span>
+        <span class="seam__dot" style="--i: 6"></span>
+        <span class="seam__line seam__line--r"></span>
+      </div>
+    </div>
+
+    <!-- ================= SKILLS =================
+         (Figma order: Home > About > Skills > Projects > Contact.
+          Skills counts as part of ABOUT in the menu.) -->
+    <section id="skills" class="skills" data-nav="about">
+
+      <div class="skills__glow" data-reveal="fade" aria-hidden="true"></div>
+
+      <h2 class="skills__title" data-split>My Skills</h2>
+
+      <!-- Change a level by editing --level (0 to 7). Each name is plain text. -->
+      <ul class="skills__col skills__col--1">
+        <li class="skill" data-reveal="up" style="--i: 0">
+          <span class="skill__name">Python</span>
+          <span class="skill__level" style="--level: 4" role="img" aria-label="Python: 4 out of 7"></span>
+        </li>
+        <li class="skill" data-reveal="up" style="--i: 1">
+          <span class="skill__name">JavaScript</span>
+          <span class="skill__level" style="--level: 3" role="img" aria-label="JavaScript: 3 out of 7"></span>
+        </li>
+        <li class="skill" data-reveal="up" style="--i: 2">
+          <span class="skill__name">HTML</span>
+          <span class="skill__level" style="--level: 5" role="img" aria-label="HTML: 5 out of 7"></span>
+        </li>
+        <li class="skill" data-reveal="up" style="--i: 3">
+          <span class="skill__name">CSS</span>
+          <span class="skill__level" style="--level: 4" role="img" aria-label="CSS: 4 out of 7"></span>
+        </li>
+        <li class="skill" data-reveal="up" style="--i: 4">
+          <span class="skill__name">Git</span>
+          <span class="skill__level" style="--level: 3" role="img" aria-label="Git: 3 out of 7"></span>
+        </li>
+      </ul>
+
+      <ul class="skills__col skills__col--2">
+        <li class="skill" data-reveal="up" style="--i: 1">
+          <span class="skill__name">GitHub</span>
+          <span class="skill__level" style="--level: 3" role="img" aria-label="GitHub: 3 out of 7"></span>
+        </li>
+        <li class="skill" data-reveal="up" style="--i: 2">
+          <span class="skill__name">Algorithms</span>
+          <span class="skill__level" style="--level: 3" role="img" aria-label="Algorithms: 3 out of 7"></span>
+        </li>
+        <li class="skill" data-reveal="up" style="--i: 3">
+          <span class="skill__name">Figma</span>
+          <span class="skill__level" style="--level: 2" role="img" aria-label="Figma: 2 out of 7"></span>
+        </li>
+      </ul>
+
+    </section>
+
+    <!-- divider between sections: seven dots light up like the skill levels -->
+    <div class="seam" data-reveal="seam" aria-hidden="true">
+      <div class="seam__inner">
+        <span class="seam__line seam__line--l"></span>
+        <span class="seam__dot" style="--i: 0"></span>
+        <span class="seam__dot" style="--i: 1"></span>
+        <span class="seam__dot" style="--i: 2"></span>
+        <span class="seam__dot" style="--i: 3"></span>
+        <span class="seam__dot" style="--i: 4"></span>
+        <span class="seam__dot" style="--i: 5"></span>
+        <span class="seam__dot" style="--i: 6"></span>
+        <span class="seam__line seam__line--r"></span>
+      </div>
+    </div>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="projects">
+
+      <!-- background decoration (screen readers skip these) -->
+      <div class="projects__glow projects__glow--left" data-reveal="fade" aria-hidden="true"></div>
+      <div class="projects__glow projects__glow--right" data-reveal="fade" aria-hidden="true"></div>
+      <span class="projects__dots projects__dots--1" data-reveal="fade" style="--delay: 450ms" aria-hidden="true"></span>
+      <span class="projects__dots projects__dots--2" data-reveal="fade" style="--delay: 600ms" aria-hidden="true"></span>
+      <span class="projects__dots projects__dots--3" data-reveal="fade" style="--delay: 750ms" aria-hidden="true"></span>
+      <span class="projects__dots projects__dots--4" data-reveal="fade" style="--delay: 900ms" aria-hidden="true"></span>
+      <svg class="projects__x projects__x--top" viewBox="0 0 48 48" data-reveal="spin" style="--delay: 500ms" aria-hidden="true"><path d="M5 5L43 43M43 5L5 43" /></svg>
+      <svg class="projects__x projects__x--left" viewBox="0 0 41 29" data-reveal="spin" style="--delay: 300ms" aria-hidden="true"><path d="M4 3L37 26M37 3L4 26" /></svg>
+      <svg class="projects__arrow" viewBox="0 0 35 119" data-reveal="up" style="--delay: 200ms" aria-hidden="true"><path class="projects__arrow-line" d="M17.5 3V100" /><path d="M6 92L17.5 112L29 92" /></svg>
+
+      <h2 class="projects__title" data-split>My Projects</h2>
+
+      <!-- Each <li> is one project card. Each card's picture is the <img> inside
+           project__media (img/project-1.jpg, project-2.jpg, ...). Write a short
+           description of the picture in alt. -->
+      <ul class="projects__list">
+
+        <li class="project project--1" data-reveal="left" style="--i: 0">
+          <a href="https://github.com/yourname/interview-prep-coach" class="project__card" target="_blank" rel="noopener">
+            <span class="project__media">
+              <img class="project__img" src="img/project-1.jpg" alt="Screenshot of the Interview Prep Coach program" loading="lazy" />
+            </span>
+            <span class="project__text">
+              <h3 class="project__name">Interview Prep Coach</h3>
+              <span class="project__date">Fall 2026</span>
+            </span>
+            <p class="project__desc">Python program that uses a heap, a hash table, and a graph to help you practice for interviews. Built for COSC 316.</p>
+          </a>
+        </li>
+
+        <li class="project project--2" data-reveal="right" style="--i: 0">
+          <a href="#" class="project__card">
+            <span class="project__media">
+              <img class="project__img" src="img/project-2.jpg" alt="Screenshot of Project 2" loading="lazy" />
+            </span>
+            <span class="project__text">
+              <h3 class="project__name">Project 2</h3>
+              <span class="project__date">Date</span>
+            </span>
+            <p class="project__desc">Add one or two sentences about this project and the tools you used.</p>
+          </a>
+        </li>
+
+        <li class="project project--3" data-reveal="left" style="--i: 0">
+          <a href="#" class="project__card">
+            <span class="project__media">
+              <img class="project__img" src="img/project-3.jpg" alt="Screenshot of Project 3" loading="lazy" />
+            </span>
+            <span class="project__text">
+              <h3 class="project__name">Project 3</h3>
+              <span class="project__date">Date</span>
+            </span>
+            <p class="project__desc">Add one or two sentences about this project and the tools you used.</p>
+          </a>
+        </li>
+
+        <li class="project project--4" data-reveal="right" style="--i: 0">
+          <a href="#" class="project__card">
+            <span class="project__media">
+              <img class="project__img" src="img/project-4.jpg" alt="Screenshot of Project 4" loading="lazy" />
+            </span>
+            <span class="project__text">
+              <h3 class="project__name">Project 4</h3>
+              <span class="project__date">Date</span>
+            </span>
+            <p class="project__desc">Add one or two sentences about this project and the tools you used.</p>
+          </a>
+        </li>
+
+      </ul>
+    </section>
+
+    <!-- divider between sections: seven dots light up like the skill levels -->
+    <div class="seam" data-reveal="seam" aria-hidden="true">
+      <div class="seam__inner">
+        <span class="seam__line seam__line--l"></span>
+        <span class="seam__dot" style="--i: 0"></span>
+        <span class="seam__dot" style="--i: 1"></span>
+        <span class="seam__dot" style="--i: 2"></span>
+        <span class="seam__dot" style="--i: 3"></span>
+        <span class="seam__dot" style="--i: 4"></span>
+        <span class="seam__dot" style="--i: 5"></span>
+        <span class="seam__dot" style="--i: 6"></span>
+        <span class="seam__line seam__line--r"></span>
+      </div>
+    </div>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="contact">
+
+      <!-- background decoration (screen readers skip these) -->
+      <div class="contact__glow" data-reveal="fade" aria-hidden="true"></div>
+      <svg class="contact__shapes" viewBox="0 0 900 737" data-reveal="fade" style="--delay: 200ms" aria-hidden="true">
+        <defs>
+          <mask id="contact-ring-mask" maskUnits="userSpaceOnUse" x="-60" y="-241" width="960" height="978">
+            <rect fill="#fff" x="-60" y="-241" width="960" height="978" />
+            <ellipse cx="420" cy="248" rx="263" ry="272" fill="#000" />
+          </mask>
+          <linearGradient id="contact-ring-fill" x1="88.47" y1="520" x2="378.75" y2="281.79" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fa00ff" />
+            <stop offset="1" stop-color="#fa00ff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="contact-arc-fill" x1="38.38" y1="40.5" x2="245.17" y2="157.96" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fa00ff" />
+            <stop offset="1" stop-color="#fa00ff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- big soft ring -->
+        <ellipse cx="420" cy="248" rx="263" ry="272" stroke="url(#contact-ring-fill)" stroke-opacity="0.33" stroke-width="434" fill="none" mask="url(#contact-ring-mask)" />
+        <!-- bright quarter ring -->
+        <path transform="translate(278.74 204)" fill="url(#contact-arc-fill)" fill-rule="evenodd" d="M0.667598 0C0.225323 5.12145 0 10.292 0 15.5C0 110.49 74.9579 193 174.087 193C192.04 193 209.2 190.294 225.265 185.297V91.2231C210.784 101.794 193.133 108 174.087 108C124.886 108 85 66.5862 85 15.5C85 10.2182 85.4264 5.03989 86.2453 0H0.667598Z" />
+      </svg>
+      <span class="contact__dots" data-reveal="fade" style="--delay: 600ms" aria-hidden="true"></span>
+
+      <!-- magenta arrow pointing at the form -->
+      <svg class="contact__arrow" viewBox="0 0 117 70" data-reveal="right" style="--delay: 500ms" aria-hidden="true">
+        <path d="M117 35H9" />
+        <path d="M39 5L9 35L39 65" />
+      </svg>
+
+      <h2 class="contact__title" data-split>Contact Me</h2>
+
+      <!-- The form sends the message to your Google Apps Script (see google-apps-script/Code.gs):
+           it emails you and adds a row to your spreadsheet.
+           data-endpoint = your Web app URL (ends with /exec)
+           data-email    = your email (shown to visitors only if sending fails) -->
+      <form class="contact__form" id="contact-form"
+            data-endpoint="https://script.google.com/macros/s/AKfycbx5jdruWdEiDwFssB0D0__SPKFoLs3M2WZGQF_wios5ZtuphVOVQ5_GCAy9P9T5RtPI/exec"
+            data-email="gninguealiou102@gmail.com" novalidate>
+
+        <label class="contact__label contact__label--name" for="contact-name" data-reveal="up" style="--i: 0">Name :</label>
+        <input class="contact__input contact__input--name" id="contact-name" name="name" type="text" placeholder="Enter your name here..." autocomplete="name" required data-reveal="up" style="--i: 1" />
+
+        <label class="contact__label contact__label--email" for="contact-email" data-reveal="up" style="--i: 2">Email :</label>
+        <input class="contact__input contact__input--email" id="contact-email" name="email" type="email" placeholder="Enter your email here..." autocomplete="email" required data-reveal="up" style="--i: 3" />
+
+        <label class="contact__label contact__label--message" for="contact-message" data-reveal="up" style="--i: 4">Message...</label>
+        <textarea class="contact__input contact__input--message" id="contact-message" name="message" placeholder="Enter the message Here..." required data-reveal="up" style="--i: 5"></textarea>
+
+        <button class="contact__send" type="submit" data-reveal="zoom" style="--delay: 700ms">
+          <span>Send</span>
+          <i class="ri-send-plane-fill" aria-hidden="true"></i>
+        </button>
+
+        <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p class="footer__text">
+      <i class="ri-copyright-line" aria-hidden="true"></i>
+      <span>All Rights Reserved by Ali</span>
+    </p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

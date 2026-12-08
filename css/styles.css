@@ -1,0 +1,1677 @@
+/* =========================================================
+   STEP: HEADER ONLY
+   Measurements come from the Figma template (1440px frame):
+   pill 1242x95, radius 50, logo K2D 800 40px, links Inter 500 16px,
+   button 199x56 #242121 with Inter 700 23px, active bar 35x4.
+   ========================================================= */
+
+/* ---------- VARIABLES ---------- */
+:root {
+  --font-logo: "K2D", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --accent: #f237f6;
+
+  /* ----- DARK theme (the Figma design, used by default) ----- */
+  color-scheme: dark;
+  --bg: #120720;
+  --text: #ffffff;
+  --text-soft: #f6f6f6;
+  --text-desc: rgba(255, 255, 255, 0.88);
+  --muted: rgba(217, 217, 217, 0.85);
+  --pill-bg: rgba(4, 2, 10, 0.8);
+  --pill-border: rgba(110, 40, 220, 0.5);
+  --menu-bg: rgba(8, 4, 18, 0.94);
+  --line: rgba(255, 255, 255, 0.08);
+  --social: #000000;
+  --social-hover: #ffffff;
+  --x-mark: #ffffff;
+  --photo-bg: #0b0612;
+  --dot-on: #fa00ff;
+  --dot-off: #790a7b;
+  --input-bg: rgba(73, 33, 64, 0.38);
+  --input-bg-focus: rgba(73, 33, 64, 0.6);
+  --error: #ff8af9;
+  --footer-line: rgba(217, 217, 217, 0.31);
+  --footer-shadow: #000000;
+  /* background glows down the right side + soft light on the left */
+  --glow-blue: rgba(3, 44, 255, 0.55);
+  --glow-purple: rgba(129, 3, 255, 0.8);
+  --glow-pink: rgba(235, 3, 255, 0.65);
+  --glow-warm: rgba(245, 170, 110, 0.3);
+  --glow-left: rgba(90, 70, 100, 0.4);
+}
+
+/* ----- LIGHT theme: soft lavender page, deep plum text, same magenta accent ----- */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f2fc;
+  --text: #1e1230;
+  --text-soft: #2b2042;
+  --text-desc: rgba(30, 18, 48, 0.82);
+  --muted: rgba(46, 34, 70, 0.62);
+  --pill-bg: rgba(255, 255, 255, 0.78);
+  --pill-border: rgba(196, 60, 235, 0.55);
+  --menu-bg: rgba(255, 255, 255, 0.96);
+  --line: rgba(30, 18, 48, 0.1);
+  --social: #1e1230;
+  --social-hover: #d81bdc;
+  --x-mark: #2b2042;
+  --photo-bg: #ebdff5;
+  --dot-on: #e600eb;
+  --dot-off: #f0c9f3;
+  --input-bg: rgba(242, 55, 246, 0.08);
+  --input-bg-focus: rgba(242, 55, 246, 0.14);
+  --error: #c4009f;
+  --footer-line: rgba(30, 18, 48, 0.14);
+  --footer-shadow: rgba(255, 255, 255, 0.7);
+  --glow-blue: rgba(70, 110, 255, 0.22);
+  --glow-purple: rgba(150, 80, 255, 0.28);
+  --glow-pink: rgba(242, 55, 246, 0.24);
+  --glow-warm: rgba(255, 175, 115, 0.3);
+  --glow-left: rgba(205, 180, 235, 0.45);
+}
+
+/* ---------- BASE ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  min-height: 100vh;
+  /* soft blue > purple > magenta > warm glow down the right side, like the template */
+  background:
+    radial-gradient(ellipse 55% 28% at 100% 4%,  var(--glow-blue),   transparent 70%),
+    radial-gradient(ellipse 60% 34% at 100% 34%, var(--glow-purple), transparent 72%),
+    radial-gradient(ellipse 60% 34% at 100% 64%, var(--glow-pink),   transparent 72%),
+    radial-gradient(ellipse 50% 25% at 100% 94%, var(--glow-warm),   transparent 70%),
+    radial-gradient(ellipse 35% 45% at 0% 22%,   var(--glow-left),   transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  overflow-x: clip;   /* safety net: nothing can make the page scroll sideways */
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+
+/* ---------- HEADER ---------- */
+.header {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 1.5rem;
+}
+
+/* the floating pill */
+.nav {
+  position: relative;   /* the mobile menu panel is positioned against this */
+  max-width: 1242px;
+  height: 95px;
+  margin: 0 auto;
+  padding: 0 22px 0 15px;
+  display: flex;
+  align-items: center;
+  background: var(--pill-bg);
+  border: 2px solid transparent;
+  border-radius: 50px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Figma: the pill outline is strong on the right and fades out toward the left */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(to left, var(--pill-border), transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* logo */
+.nav__logo {
+  font-family: var(--font-logo);
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: 1.6px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* links */
+.nav__list {
+  display: flex;
+  gap: 54px;
+  margin-left: 20px;
+}
+.nav__link {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+.nav__link:hover { color: var(--accent); }
+
+/* magenta bar under the active link */
+.nav__link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -32px;
+  width: 35px;
+  height: 4px;
+  border-radius: 50px;
+  background: rgba(242, 55, 246, 0.76);
+  transform: translateX(-50%);
+}
+
+/* LIGHT [switch] DARK */
+.nav__theme {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 16px;
+}
+.nav__switch {
+  position: relative;
+  width: 37px;
+  height: 17px;
+  border: 1px solid #eb00ff;
+  border-radius: 50px;
+  background: transparent;
+}
+.nav__switch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 14px;
+  height: 10px;
+  border-radius: 50%;
+  background: #eb03ff;
+  transform: translateY(-50%);
+  transition: left 0.25s;
+}
+.nav__switch[aria-checked="true"]::after { left: 17px; }
+
+/* Contact Me button */
+.nav__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 199px;
+  height: 56px;
+  margin-left: 25px;
+  border-radius: 50px;
+  background: #242121;
+  color: #f5f5f5;
+  font-weight: 700;
+  font-size: 23px;
+  white-space: nowrap;
+  transition: background 0.3s;
+}
+.nav__cta:hover { background: var(--accent); }
+
+/* On laptops the menu wrapper is invisible: its children behave as if
+   they sat directly inside the pill. On small screens it becomes a panel. */
+.nav__menu { display: contents; }
+.nav__burger { display: none; }
+.nav__cta--bar { display: none; }
+
+/* =========================================================
+   HOME SECTION
+   The Figma frame is 1440 x 1024. This section keeps that exact
+   shape and scales it with the screen: --u is "one Figma pixel".
+   So "left: calc(108 * var(--u))" means "108px in the design".
+   ========================================================= */
+.home {
+  --u: calc(100cqw / 1440);
+  container-type: inline-size;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 1024;
+  overflow: hidden;
+  /* the bottom of the hero dissolves into the page instead of ending in a hard line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,.82) 89%, rgba(0,0,0,.45) 94%, rgba(0,0,0,.14) 98%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,.82) 89%, rgba(0,0,0,.45) 94%, rgba(0,0,0,.14) 98%, transparent 100%);
+}
+.home > * { position: absolute; }
+
+/* The Figma frame is a 1440 x 1024 screen. Most laptop screens are shorter
+   (about 700-900px tall), so with the exact Figma spacing you mostly see the
+   empty area under the header and the tagline falls below the screen.
+   On a screen shorter than the design, the whole Home section moves up by
+   the missing height (at most 120 Figma px), so the gap under the header shrinks.
+   On a screen at least 1024 tall (in Figma proportions) nothing moves. */
+.home {
+  --home-w: min(100vw, 1440px);
+  margin-top: calc(-1 * clamp(0px, var(--home-w) * 1024 / 1440 - 100vh, var(--home-w) * 120 / 1440));
+}
+
+/* name */
+.home__title {
+  left: calc(108 * var(--u));
+  top: calc(339 * var(--u));
+  font-family: var(--font-logo);
+  font-weight: 800;
+  font-size: calc(137.66 * var(--u));
+  line-height: 1.286;
+  letter-spacing: calc(1.38 * var(--u));
+}
+
+/* tagline + thin line */
+.home__tagline {
+  left: calc(127 * var(--u));
+  top: calc(746 * var(--u));
+  width: calc(322 * var(--u));
+  font-size: calc(25.9 * var(--u));
+  letter-spacing: calc(1.29 * var(--u));
+  font-weight: 400;
+  line-height: normal;
+  color: var(--text-soft);
+}
+.home__tagline::before {
+  content: "";
+  position: absolute;
+  left: calc(-19 * var(--u));
+  top: calc(-5 * var(--u));
+  width: 1px;
+  height: calc(120 * var(--u));
+  background: var(--text);
+}
+.home__tagline::after {
+  content: "";
+  position: absolute;
+  left: calc(-22 * var(--u));
+  top: calc(111 * var(--u));
+  border: calc(3.5 * var(--u)) solid transparent;
+  border-bottom: calc(5 * var(--u)) solid var(--text);
+  border-top: 0;
+}
+
+/* thin curves */
+.home__curves {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #f237f6;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgba(232, 60, 245, 0.6));
+  pointer-events: none;
+}
+
+/* big glossy orb */
+.home__orb {
+  left: calc(663 * var(--u));
+  top: calc(546 * var(--u));
+  width: calc(626 * var(--u));
+  height: calc(610 * var(--u));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 8%,  rgba(255, 255, 255, 0.38), transparent 38%),
+    radial-gradient(circle at 20% 70%, rgba(110, 215, 226, 0.95), transparent 44%),
+    radial-gradient(circle at 76% 80%, #ff35ff, transparent 58%),
+    #ab90c9;
+  box-shadow:
+    0 0 calc(110 * var(--u)) rgba(242, 55, 246, 0.45),
+    inset 0 0 calc(40 * var(--u)) rgba(255, 255, 255, 0.5);
+}
+
+/* small orb */
+.home__orb-mini {
+  left: calc(1120 * var(--u));
+  top: calc(472 * var(--u));
+  width: calc(120 * var(--u));
+  height: calc(111 * var(--u));
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(105, 225, 245, 0.95), transparent 45%),
+    radial-gradient(circle at 80% 60%, #ff3df5, transparent 55%),
+    #c3b2e2;
+  box-shadow:
+    0 0 calc(30 * var(--u)) rgba(130, 220, 245, 0.55),
+    inset 0 0 calc(20 * var(--u)) rgba(255, 255, 255, 0.5);
+}
+
+/* CV button: outer ring, middle ring, magenta core */
+.home__cv {
+  left: calc(554 * var(--u));
+  top: calc(568 * var(--u));
+  width: calc(189 * var(--u));
+  height: calc(186 * var(--u));
+  border-radius: 50%;
+  background: rgba(246, 141, 255, 0.36);
+  z-index: 2;
+  transition: scale 0.3s;   /* "scale" (not transform) so it never fights the scroll animations */
+}
+.home__cv:hover { scale: 1.06; }
+.home__cv::before {
+  content: "";
+  position: absolute;
+  left: calc(19 * var(--u));
+  top: calc(20 * var(--u));
+  width: calc(151 * var(--u));
+  height: calc(148 * var(--u));
+  border-radius: 50%;
+  background: rgba(246, 141, 255, 0.36);
+}
+.home__cv::after {
+  content: "";
+  position: absolute;
+  left: calc(33 * var(--u));
+  top: calc(32 * var(--u));
+  width: calc(127 * var(--u));
+  height: calc(123 * var(--u));
+  border-radius: 50%;
+  background: #e019e4;
+}
+.home__cv i {
+  position: absolute;
+  z-index: 1;
+  left: calc(34 * var(--u));
+  top: calc(73 * var(--u));
+  font-size: calc(47 * var(--u));
+  line-height: 1;
+  color: #fff;
+}
+.home__cv span {
+  position: absolute;
+  z-index: 1;
+  left: calc(82 * var(--u));
+  top: calc(64 * var(--u));
+  font-weight: 700;
+  font-size: calc(53.25 * var(--u));
+  line-height: 1;
+  letter-spacing: calc(0.53 * var(--u));
+  color: #f5f5f5;
+}
+
+/* social icons */
+.home__social {
+  left: calc(1332 * var(--u));
+  top: calc(416 * var(--u));
+  width: calc(60 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(25 * var(--u));
+  line-height: 1;
+  color: var(--social);
+}
+.home__social li:nth-child(1) { font-size: calc(60 * var(--u)); }  /* GitHub */
+.home__social li:nth-child(2) { font-size: calc(53 * var(--u)); }  /* Instagram */
+.home__social li:nth-child(3) { font-size: calc(52 * var(--u)); }  /* LinkedIn */
+.home__social li:nth-child(4) { font-size: calc(47 * var(--u)); }  /* Figma */
+.home__social a { display: block; transition: color 0.3s, transform 0.3s; }
+.home__social a:hover { color: var(--social-hover); transform: scale(1.12); }
+
+/* ----- iPad portrait, tablets, phones: Home layout -----
+   On small screens the 1440px design would shrink until the text is
+   unreadable (the tagline was 7px on an iPhone). Instead:
+   - the name, tagline and social icons stack at readable sizes;
+   - the orbs, curves and CV button keep their exact Figma arrangement,
+     but as one group placed at the bottom right. --s is "one Figma pixel"
+     for that group, and (--ox, --oy) is where the big orb's top-left corner goes. */
+@media (max-width: 900px) {
+  .home {
+    --s: calc(min(82vw, 520px) / 626);
+    --ox: calc(100% - 0.88 * 626 * var(--s));  /* 12% of the big orb hangs off the right edge */
+    --oy: calc(100% - 470 * var(--s));         /* the bottom of the orb fades out */
+    aspect-ratio: auto;
+    margin-top: 0;
+    padding: 116px 24px calc(600 * var(--s));
+  }
+  .home > .home__title,
+  .home > .home__tagline,
+  .home > .home__social { position: relative; left: auto; top: auto; }
+
+  .home__title {
+    font-size: clamp(56px, 16vw, 120px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+
+  .home__tagline {
+    --u: 0.62px;                 /* sizes the thin line and its arrow tip */
+    width: auto;
+    max-width: clamp(290px, 42vw, 360px);
+    margin: 26px 0 0 14px;
+    font-size: clamp(17px, 2.4vw, 21px);
+    letter-spacing: 0.05em;
+  }
+
+  /* icons in a row under the tagline, in the text color so they show on the dark page */
+  .home__social {
+    --u: 0.5px;
+    width: auto;
+    margin-top: 30px;
+    flex-direction: row;
+    gap: 22px;
+    color: var(--text);
+  }
+  .home__social a:hover { color: var(--accent); }
+
+  /* the orb group: same shapes as the design, rescaled with --s */
+  .home__orb,
+  .home__orb-mini,
+  .home__cv,
+  .home__curves { --u: var(--s); }
+  .home__orb      { left: var(--ox); top: var(--oy); }
+  .home__orb-mini { left: calc(var(--ox) + 400 * var(--s)); top: calc(var(--oy) - 96 * var(--s)); }
+  .home__cv       { left: calc(var(--ox) - 109 * var(--s)); top: calc(var(--oy) + 22 * var(--s)); }
+  .home__curves {
+    left: calc(var(--ox) - 663 * var(--s));
+    top: calc(var(--oy) - 546 * var(--s));
+    width: calc(1440 * var(--s));
+    height: calc(1024 * var(--s));
+  }
+}
+
+/* =========================================================
+   ABOUT SECTION
+   Figma frame: 1440 x 1024, kept at full height so the space between
+   sections is the same as in the design.
+   Same scaling trick as the other sections: --u = "one Figma pixel".
+   At 900px and below it becomes a simple stacked layout.
+   ========================================================= */
+.about {
+  --u: calc(100cqw / 1440);
+  container-type: inline-size;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 1024;
+  overflow-x: clip;   /* the glows may not make the page scroll sideways */
+}
+.about > * { position: absolute; }
+
+/* soft glows: a pale light on the left edge, purple + pink on the right */
+.about__glow { pointer-events: none; }
+.about__glow--left {
+  left: calc(-320 * var(--u));
+  top: calc(120 * var(--u));
+  width: calc(760 * var(--u));
+  height: calc(720 * var(--u));
+  background: radial-gradient(ellipse 45% 50% at 40% 50%, rgba(160, 140, 180, 0.22), transparent);
+}
+.about__glow--right {
+  left: calc(840 * var(--u));
+  top: calc(200 * var(--u));
+  width: calc(600 * var(--u));
+  height: calc(720 * var(--u));
+  background:
+    radial-gradient(ellipse 45% 30% at 78% 30%, rgba(116, 55, 246, 0.4), transparent),
+    radial-gradient(ellipse 30% 22% at 92% 22%, rgba(3, 104, 255, 0.22), transparent),
+    radial-gradient(ellipse 55% 30% at 55% 70%, rgba(242, 55, 246, 0.32), transparent),
+    radial-gradient(ellipse 30% 18% at 35% 72%, rgba(245, 201, 116, 0.14), transparent);
+}
+
+/* the round photo: the <img> inside fills the circle.
+   If the image is missing you see the dark gradient. */
+.about__photo {
+  left: calc(108 * var(--u));
+  top: calc(252 * var(--u));
+  width: calc(575 * var(--u));
+  height: calc(593 * var(--u));
+  border-radius: 50%;
+  background-image:
+    radial-gradient(ellipse 38% 22% at 50% 52%, rgba(242, 55, 246, 0.55), transparent),
+    radial-gradient(ellipse 30% 18% at 46% 70%, rgba(60, 90, 255, 0.3), transparent),
+    linear-gradient(var(--photo-bg), var(--photo-bg));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* small glass orb at the bottom left of the photo, with a cyan glow */
+.about__orb {
+  left: calc(117 * var(--u));
+  top: calc(692 * var(--u));
+  width: calc(120 * var(--u));
+  height: calc(111 * var(--u));
+  border-radius: 50%;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 28% 28%, rgba(105, 225, 245, 0.95), transparent 45%),
+    radial-gradient(circle at 80% 60%, #ff3df5, transparent 55%),
+    #c3b2e2;
+  box-shadow:
+    calc(-55 * var(--u)) calc(25 * var(--u)) calc(215 * var(--u)) rgba(0, 239, 254, 0.55),
+    0 0 calc(30 * var(--u)) rgba(130, 220, 245, 0.55),
+    inset 0 0 calc(20 * var(--u)) rgba(255, 255, 255, 0.5);
+}
+
+/* "About" on line 1, "me" on line 2 */
+.about__title {
+  left: calc(468 * var(--u));
+  top: calc(157 * var(--u));
+  z-index: 1;
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: calc(143.29 * var(--u));
+  line-height: calc(102.5 * var(--u));
+  letter-spacing: 0.05em;
+}
+.about__title .word,
+.about__title .word + .word { display: block; margin-left: 0; }
+
+/* magenta arrow pointing right */
+.about__arrow {
+  left: calc(1016 * var(--u));
+  top: calc(230 * var(--u));
+  width: calc(144 * var(--u));
+  height: calc(70 * var(--u));
+  fill: none;
+  stroke: #fa00ff;
+  stroke-width: 9;
+  pointer-events: none;
+}
+
+/* paragraph */
+.about__text {
+  left: calc(697 * var(--u));
+  top: calc(474 * var(--u));
+  width: calc(700 * var(--u));   /* Figma's box touches the screen edge; this keeps a margin */
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: calc(35 * var(--u));
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+/* pink Contact Me button */
+.about__cta {
+  left: calc(720 * var(--u));
+  top: calc(803 * var(--u));
+  width: calc(199 * var(--u));
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background: #f237f6;
+  color: #f5f5f5;
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  white-space: nowrap;
+  transition: background 0.3s;
+}
+.about__cta:hover { background: #242121; }
+.about__cta:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+/* dot grid: same as the Projects ones (see .projects__dots) */
+.about__dots {
+  left: calc(1164 * var(--u));
+  top: calc(738 * var(--u));
+  width: calc(250 * var(--u));
+  height: calc(113 * var(--u));
+}
+
+/* ----- iPad portrait, tablets, phones: stacked layout ----- */
+@media (max-width: 900px) {
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    aspect-ratio: auto;
+    max-width: 760px;
+    padding: 36px 20px 64px;
+    scroll-margin-top: 96px;   /* keeps the title clear of the fixed header */
+  }
+  .about > * { position: relative; left: auto; top: auto; }
+  .about__glow { position: absolute; }
+  .about__glow--left  { left: -140px; top: 80px; width: 420px; height: 520px; }
+  .about__glow--right { left: auto; right: -120px; top: 260px; width: 420px; height: 560px; }
+  .about__arrow, .about__dots, .about__orb { display: none; }
+
+  .about__title {
+    order: -1;              /* title first, then the photo */
+    margin-bottom: 28px;
+    text-align: center;
+    font-size: clamp(48px, 13vw, 96px);
+    line-height: 0.95;
+  }
+  .about__photo {
+    width: min(320px, 78vw);
+    height: auto;
+    aspect-ratio: 575 / 593;
+    margin-bottom: 28px;
+  }
+  .about__text {
+    z-index: 1;
+    width: auto;
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .about__cta {
+    z-index: 1;
+    width: auto;
+    height: 52px;
+    margin-top: 28px;
+    padding: 0 32px;
+    font-size: 18px;
+  }
+}
+
+/* =========================================================
+   SKILLS SECTION
+   Figma frame: 1440 x 1024, kept at full height so the space between
+   sections is the same as in the design.
+   Same scaling trick as the other sections: --u = "one Figma pixel".
+   At 900px and below the two columns become a simple list.
+   ========================================================= */
+.skills {
+  --u: calc(100cqw / 1440);
+  container-type: inline-size;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 1024;
+  /* overflow stays visible so the left glow can bleed off the screen edge */
+}
+.skills > * { position: absolute; }
+
+/* soft pink + blue glow on the left edge */
+.skills__glow {
+  left: calc(-300 * var(--u));
+  top: calc(160 * var(--u));
+  width: calc(900 * var(--u));
+  height: calc(800 * var(--u));
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse calc(300 * var(--u)) calc(330 * var(--u)) at calc(300 * var(--u)) calc(330 * var(--u)), rgba(190, 45, 150, 0.55), transparent),
+    radial-gradient(ellipse calc(280 * var(--u)) calc(230 * var(--u)) at calc(450 * var(--u)) calc(570 * var(--u)), rgba(50, 60, 190, 0.45), transparent);
+}
+
+.skills__title {
+  left: calc(142 * var(--u));
+  top: calc(177 * var(--u));
+  height: calc(132 * var(--u));
+  display: flex;
+  align-items: center;
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: calc(148 * var(--u));
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* two columns of skills */
+.skills__col { list-style: none; }
+.skills__col--1 { left: calc(213 * var(--u)); top: calc(434 * var(--u)); }
+.skills__col--2 { left: calc(791 * var(--u)); top: calc(435.8 * var(--u)); }
+
+.skill {
+  display: grid;
+  grid-template-columns: calc(197 * var(--u)) auto;
+  align-items: center;
+  height: calc(66.5 * var(--u));
+}
+.skills__col--2 .skill { grid-template-columns: calc(163 * var(--u)) auto; height: calc(67.88 * var(--u)); }
+.skills__col--2 .skill__level { --step: calc(43.94 * var(--u)); --d: calc(19.54 * var(--u)); }
+.skill__name {
+  font-family: var(--font-logo);
+  font-weight: 300;
+  font-size: calc(32 * var(--u));
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* seven dots. The first --level of them are bright magenta, the rest dim. */
+.skill__level {
+  --step: calc(41 * var(--u));
+  --d: calc(19 * var(--u));
+  position: relative;
+  display: block;
+  width: calc(var(--step) * 7);
+  height: var(--d);
+  background-image: radial-gradient(circle closest-side, var(--dot-off) calc(100% - 1.2px), transparent 100%);
+  background-size: var(--step) var(--d);
+}
+.skill__level::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: calc(var(--step) * var(--level));
+  background-image: radial-gradient(circle closest-side, var(--dot-on) calc(100% - 1.2px), transparent 100%);
+  background-size: var(--step) var(--d);
+}
+
+/* ----- iPad portrait, tablets, phones: simple list ----- */
+@media (max-width: 900px) {
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    aspect-ratio: auto;
+    max-width: 760px;
+    padding: 36px 20px 40px;
+    scroll-margin-top: 96px;   /* keeps the title clear of the fixed header */
+  }
+  .skills > * { position: static; }
+  .skills__glow {
+    position: absolute;
+    left: -140px;
+    top: 0;
+    width: 420px;
+    height: 520px;
+    background:
+      radial-gradient(ellipse 170px 200px at 140px 190px, rgba(190, 45, 150, 0.5), transparent),
+      radial-gradient(ellipse 150px 150px at 220px 360px, rgba(50, 60, 190, 0.4), transparent);
+  }
+  .skills__title {
+    position: relative;
+    left: auto;
+    top: auto;
+    z-index: 1;
+    display: block;
+    height: auto;
+    margin-bottom: 28px;
+    text-align: center;
+    font-size: clamp(42px, 12vw, 84px);
+    grid-column: 1 / -1;
+  }
+  .skills__col { position: relative; left: auto; top: auto; z-index: 1; }
+  .skill,
+  .skills__col--2 .skill {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill__name { font-size: 22px; }
+  .skill__level,
+  .skills__col--2 .skill__level { --step: 24px; --d: 13px; }
+}
+/* two columns on tablets */
+@media (min-width: 640px) and (max-width: 900px) {
+  .skills { grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .skill__level,
+  .skills__col--2 .skill__level { --step: 22px; --d: 12px; }
+}
+@media (max-width: 360px) {
+  .skill__level,
+  .skills__col--2 .skill__level { --step: 21px; --d: 12px; }
+}
+
+/* =========================================================
+   PROJECTS SECTION
+   Same idea as the home section: the Figma frame is 1440 x 1228.
+   We add 120px at the bottom (1348 tall) so the description under the
+   last card has room before the divider.
+   Everything scales with --u ("one Figma pixel").
+   At 900px and below it switches to a stacked card layout.
+   ========================================================= */
+.projects {
+  --u: calc(100cqw / 1440);
+  container-type: inline-size;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 1348;
+  /* clip sideways only, so the card animations never cause sideways scrolling */
+  overflow: hidden;
+  overflow: clip visible;
+  scroll-margin-top: min(7.6vw, 110px);  /* keeps the title clear of the fixed header */
+}
+.projects > * { position: absolute; }
+
+/* title */
+.projects__title {
+  left: calc(603 * var(--u));
+  top: calc(44 * var(--u));
+  width: calc(760 * var(--u));
+  height: calc(100 * var(--u));
+  display: flex;
+  align-items: center;
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: calc(118 * var(--u));
+  letter-spacing: calc(5.9 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* soft colored glows behind the cards */
+.projects__glow { pointer-events: none; }
+.projects__glow--left {
+  left: calc(32 * var(--u));
+  top: calc(186 * var(--u));
+  width: calc(724 * var(--u));
+  height: calc(601 * var(--u));
+  background:
+    radial-gradient(ellipse 36% 36% at 40% 38%, rgba(242, 90, 190, 0.34), transparent),
+    radial-gradient(ellipse 28% 30% at 28% 68%, rgba(60, 90, 255, 0.32), transparent),
+    radial-gradient(ellipse 30% 28% at 62% 62%, rgba(245, 201, 116, 0.14), transparent);
+}
+.projects__glow--right {
+  left: calc(940 * var(--u));
+  top: calc(97 * var(--u));
+  width: calc(440 * var(--u));
+  height: calc(520 * var(--u));
+  background:
+    radial-gradient(ellipse 40% 34% at 45% 35%, rgba(116, 55, 246, 0.38), transparent),
+    radial-gradient(ellipse 36% 28% at 58% 68%, rgba(3, 104, 255, 0.24), transparent),
+    radial-gradient(ellipse 30% 20% at 62% 22%, rgba(245, 201, 116, 0.14), transparent);
+}
+
+/* dot grids (also used by the About section) */
+.projects__dots,
+.about__dots,
+.contact__dots {
+  background-image: radial-gradient(circle at calc(5.5 * var(--u)) calc(5.5 * var(--u)), rgba(28, 37, 255, 0.25) calc(5.5 * var(--u)), transparent calc(5.5 * var(--u) + 0.6px));
+  background-size: calc(47.8 * var(--u)) calc(34 * var(--u));
+  pointer-events: none;
+}
+.projects__dots--1 { left: calc(1012 * var(--u)); top: calc(297 * var(--u));  width: calc(250 * var(--u)); height: calc(113 * var(--u)); }
+.projects__dots--2 { left: calc(333 * var(--u));  top: calc(1033 * var(--u)); width: calc(250 * var(--u)); height: calc(113 * var(--u)); }
+.projects__dots--3 { left: calc(1066 * var(--u)); top: calc(703 * var(--u));  width: calc(113 * var(--u)); height: calc(250 * var(--u));
+                     background-size: calc(34 * var(--u)) calc(47.8 * var(--u)); }
+.projects__dots--4 { left: calc(304 * var(--u));  top: calc(437 * var(--u));  width: calc(394 * var(--u)); height: calc(113 * var(--u)); }
+
+/* white X marks and the dashed magenta arrow */
+.projects__x,
+.projects__arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.projects__x { stroke: var(--x-mark); stroke-width: 6; }
+.projects__x--top  { left: calc(1320 * var(--u)); top: calc(144 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); }
+.projects__x--left { left: calc(242 * var(--u));  top: calc(733 * var(--u)); width: calc(41 * var(--u)); height: calc(29 * var(--u)); }
+.projects__arrow { left: calc(392 * var(--u)); top: calc(585 * var(--u)); width: calc(35 * var(--u)); height: calc(119 * var(--u));
+                   stroke: #fa00ff; stroke-width: 3; }
+.projects__arrow-line { stroke-dasharray: 9 8; }
+
+/* the list fills the section; each card is placed on it by its own coordinates */
+.projects__list {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  list-style: none;
+  pointer-events: none;
+}
+.project {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+.project--1 { --x: 396; --y: 192; --w: 375; --h: 195; --r: 28.4; }
+.project--2 { --x: 778; --y: 437; --w: 426; --h: 266; --r: 35; }
+.project--3 { --x: 304; --y: 722; --w: 338; --h: 210; --r: 35; }
+.project--4 { --x: 771; --y: 967; --w: 439; --h: 232; --r: 35; }
+
+.project__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--text);
+  border-radius: calc(var(--r) * var(--u));
+  pointer-events: auto;
+}
+.project__card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+/* the picture: the <img> inside fills the card.
+   If the image is missing you see the gradient. */
+.project__media {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--r) * var(--u));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.35s, box-shadow 0.35s, filter 0.35s;
+}
+/* the <img> tags: fill their box, crop instead of stretching */
+.project__img,
+.about__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+/* an image that could not load is hidden, so the gradient shows */
+.project__img[hidden],
+.about__img[hidden] { display: none; }
+
+.project--1 .project__media { box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.25); }
+.project--1 .project__media {
+  background-image:
+    linear-gradient(135deg, #f58aa8, #8b5cf6);
+}
+.project--2 .project__media {
+  background-image:
+    linear-gradient(135deg, #1b1f2a, #4b2f8f);
+}
+.project--3 .project__media {
+  background-image:
+    linear-gradient(135deg, #3aa6b9, #7c3aed);
+}
+.project--4 .project__media {
+  background-image:
+    linear-gradient(135deg, #c9a8f5, #f237f6);
+}
+.project__card:hover .project__media,
+.project__card:focus-visible .project__media {
+  transform: translateY(calc(-6 * var(--u)));
+  box-shadow: 0 0 calc(40 * var(--u)) rgba(242, 55, 246, 0.45);
+  filter: brightness(1.08);
+}
+
+/* name + date: they hang over the edge of the card like in the design */
+.project__text {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: calc(330 * var(--u));
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.project--1 .project__text { left: calc(321 * var(--u)); top: calc(40 * var(--u)); }
+.project--2 .project__text { right: calc(377 * var(--u)); top: calc(70 * var(--u)); }
+.project--3 .project__text { left: calc(299 * var(--u)); top: calc(62 * var(--u)); }
+.project--4 .project__text { right: calc(399 * var(--u)); top: calc(57 * var(--u)); }
+.project__name {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  font-size: calc(39.6 * var(--u));
+  line-height: 1.1;
+}
+.project__date {
+  margin-top: calc(6 * var(--u));
+  font-family: "Roboto", var(--font-body);
+  font-weight: 300;
+  font-size: calc(23.6 * var(--u));
+}
+
+/* short description: appears under the card on hover (always visible on touch screens) */
+.project__desc {
+  position: absolute;
+  top: calc(100% + 14 * var(--u));
+  left: 0;
+  width: 100%;
+  font-size: max(13px, calc(17 * var(--u)));
+  line-height: 1.45;
+  color: var(--text-desc);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.project__card:hover .project__desc,
+.project__card:focus-visible .project__desc { opacity: 1; transform: none; }
+@media (hover: none) {
+  .project__desc { opacity: 1; transform: none; }
+}
+
+/* ----- iPad portrait, tablets, phones: stacked cards ----- */
+@media (max-width: 900px) {
+  .projects { aspect-ratio: auto; padding: 36px 20px 80px; scroll-margin-top: 96px; }
+  .projects > * { position: static; }
+  .projects__glow { position: absolute; opacity: 0.8; }
+  .projects__dots, .projects__x, .projects__arrow { display: none; }
+
+  .projects__title {
+    position: relative;
+    left: auto;
+    top: auto;
+    z-index: 1;
+    display: block;
+    width: auto;
+    height: auto;
+    margin-bottom: 36px;
+    text-align: center;
+    font-size: clamp(40px, 11vw, 80px);
+    letter-spacing: 0.05em;
+  }
+
+  .projects__list {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    width: auto;
+    height: auto;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .project { position: relative; left: auto; top: auto; width: auto; height: auto; }
+  .project__card { display: flex; flex-direction: column; height: auto; }
+  .project__media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 28px;
+  }
+  .project__card:hover .project__media,
+  .project__card:focus-visible .project__media {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(242, 55, 246, 0.4);
+  }
+  .project .project__text {
+    position: static;
+    align-items: flex-start;
+    width: auto;
+    max-width: none;
+    margin-top: 18px;
+    text-align: left;
+    text-shadow: none;
+  }
+  .project__name { font-size: 28px; }
+  .project__date { margin-top: 4px; font-size: 16px; opacity: 0.8; }
+  .project__desc {
+    position: static;
+    display: block;
+    width: auto;
+    margin-top: 10px;
+    font-size: 15px;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* two columns on tablets */
+@media (min-width: 640px) and (max-width: 900px) {
+  .projects__list { grid-template-columns: repeat(2, 1fr); max-width: 760px; gap: 44px 28px; }
+}
+
+/* =========================================================
+   CONTACT SECTION
+   Figma frame: 1440 x 1024. The footer is the last 121px of that frame,
+   so this section is 903 tall and the footer below it is 121 tall.
+   Same scaling trick as the other sections: --u = "one Figma pixel".
+   At 900px and below it becomes a simple stacked form.
+   ========================================================= */
+.contact {
+  --u: calc(100cqw / 1440);
+  container-type: inline-size;
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+  aspect-ratio: 1440 / 903;
+  overflow: hidden;
+  scroll-margin-top: min(7vw, 100px);  /* keeps the title clear of the fixed header */
+}
+.contact > * { position: absolute; }
+
+/* soft blue + pink glow on the left */
+.contact__glow {
+  left: 0;
+  top: calc(220 * var(--u));
+  width: calc(640 * var(--u));
+  height: calc(680 * var(--u));
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 30% at 42% 62%, rgba(60, 70, 220, 0.34), transparent),
+    radial-gradient(ellipse 34% 34% at 30% 42%, rgba(242, 55, 246, 0.22), transparent),
+    radial-gradient(ellipse 30% 20% at 55% 80%, rgba(116, 55, 246, 0.3), transparent);
+}
+
+/* big magenta ring + bright quarter ring (drawn in the SVG) */
+.contact__shapes {
+  left: 0;
+  top: 0;
+  width: calc(900 * var(--u));
+  height: calc(737 * var(--u));
+  pointer-events: none;
+}
+
+/* vertical dot grid on the right (same dots as the Projects section) */
+.contact__dots {
+  left: calc(1280 * var(--u));
+  top: calc(327 * var(--u));
+  width: calc(113 * var(--u));
+  height: calc(394 * var(--u));
+  background-size: calc(34 * var(--u)) calc(47.8 * var(--u));
+}
+
+/* magenta arrow pointing left at the form */
+.contact__arrow {
+  left: calc(1106 * var(--u));
+  top: calc(635 * var(--u));
+  width: calc(117 * var(--u));
+  height: calc(70 * var(--u));
+  fill: none;
+  stroke: #fa00ff;
+  stroke-width: 9;
+  pointer-events: none;
+}
+
+.contact__title {
+  left: calc(446 * var(--u));
+  top: calc(61 * var(--u));
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: calc(118.09 * var(--u));
+  line-height: calc(84.47 * var(--u));
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* the form box is the 690 x 786 frame at (446, 186) in Figma;
+   everything inside it is placed from that corner */
+.contact__form {
+  left: calc(446 * var(--u));
+  top: calc(186 * var(--u));
+  width: calc(690 * var(--u));
+  height: calc(717 * var(--u));
+}
+.contact__form > * { position: absolute; }
+
+.contact__label {
+  font-family: var(--font-logo);
+  font-weight: 500;
+  font-size: calc(28 * var(--u));
+  line-height: 1;
+  color: var(--text);
+}
+.contact__label--name    { left: calc(108 * var(--u)); top: calc(78.5 * var(--u)); }
+.contact__label--email   { left: calc(107 * var(--u)); top: calc(253.5 * var(--u)); }
+.contact__label--message { left: calc(107 * var(--u)); top: calc(401.5 * var(--u)); }
+
+.contact__input {
+  left: calc(79 * var(--u));
+  width: calc(517 * var(--u));
+  height: calc(74 * var(--u));
+  padding: 0 calc(22 * var(--u));
+  border: none;
+  border-radius: calc(35 * var(--u));
+  background: var(--input-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: calc(22 * var(--u));
+  outline: none;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.contact__input::placeholder { color: var(--muted); opacity: 1; }
+.contact__input:focus {
+  background: var(--input-bg-focus);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.contact__input--name  { top: calc(115 * var(--u)); }
+.contact__input--email { top: calc(288 * var(--u)); }
+.contact__input--message {
+  top: calc(439 * var(--u));
+  height: calc(240 * var(--u));
+  padding: calc(40 * var(--u)) calc(22 * var(--u)) calc(80 * var(--u));
+  line-height: 1.5;
+  resize: none;
+}
+
+/* Send button: sits in the bottom-right corner of the message box */
+.contact__send {
+  left: calc(430 * var(--u));
+  top: calc(615 * var(--u));
+  width: calc(150 * var(--u));
+  height: calc(48 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  border-radius: 50px;
+  background: #f237f6;
+  color: #f5f5f5;
+  font-weight: 700;
+  font-size: calc(20 * var(--u));
+  transition: background 0.3s;
+}
+.contact__send:hover { background: #242121; }
+/* while the message is on its way */
+.contact__send:disabled { opacity: 0.6; cursor: wait; }
+.contact__send:disabled:hover { background: #f237f6; }
+.contact__status.is-success { color: var(--text); }
+
+.contact__send:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+
+/* short message after Send ("Your email app should open...") */
+.contact__status {
+  left: calc(79 * var(--u));
+  top: calc(686 * var(--u));
+  width: calc(517 * var(--u));
+  font-size: max(13px, calc(15 * var(--u)));
+  color: var(--muted);
+}
+.contact__status.is-error { color: var(--error); }
+
+/* ----- iPad portrait, tablets, phones: stacked form ----- */
+@media (max-width: 900px) {
+  .contact {
+    aspect-ratio: auto;
+    max-width: 760px;
+    padding: 36px 20px 64px;
+    scroll-margin-top: 96px;
+  }
+  .contact > * { position: relative; left: auto; top: auto; }
+  .contact__glow { position: absolute; left: -120px; top: 120px; width: 460px; height: 560px; }
+  .contact__shapes, .contact__dots, .contact__arrow { display: none; }
+
+  .contact__title {
+    display: block;
+    margin-bottom: 28px;
+    text-align: center;
+    white-space: normal;
+    font-size: clamp(42px, 12vw, 84px);
+    line-height: 1.1;
+  }
+
+  .contact__form {
+    width: auto;
+    height: auto;
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .contact__form > * { position: relative; left: auto; top: auto; }
+
+  .contact__label { margin: 22px 0 10px 16px; font-size: 20px; }
+  .contact__label--name { margin-top: 0; }
+  .contact__input {
+    width: 100%;
+    height: 56px;
+    padding: 0 20px;
+    border-radius: 28px;
+    font-size: 16px;   /* 16px or more stops iPhones from zooming in */
+  }
+  .contact__input--message { height: 180px; padding: 18px 20px; border-radius: 24px; }
+  .contact__send {
+    align-self: flex-end;
+    width: auto;
+    height: 50px;
+    margin-top: 16px;
+    padding: 0 28px;
+    gap: 8px;
+    font-size: 17px;
+  }
+  .contact__status { width: auto; margin-top: 12px; }
+}
+
+/* =========================================================
+   FOOTER
+   The bottom 121px of the Figma Contact frame: a thin double line
+   and the copyright row.
+   ========================================================= */
+.footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 121px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 20px 0;
+  border-top: 1px solid var(--footer-line);
+  box-shadow: 0 -1px 0 var(--footer-shadow);
+}
+.footer__text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.footer__text i { font-size: 18px; line-height: 1; }
+
+/* =========================================================
+   HEADER RESPONSIVE
+   Laptop / desktop ....... 1241px and up  (full bar, from Figma)
+   iPad landscape, small laptop ... 901 - 1240px (same bar, tighter)
+   iPad portrait, tablets ......... 600 - 900px  (hamburger, Contact Me stays in the bar)
+   iPhone, small phones ........... up to 599px  (hamburger, everything in the menu)
+   ========================================================= */
+
+/* ----- iPad landscape / small laptop: same bar, tighter ----- */
+@media (max-width: 1240px) {
+  .header { top: 36px; }
+  .nav { height: 84px; padding: 0 clamp(12px, 1.8vw, 20px) 0 clamp(18px, 2.2vw, 24px); }
+  /* everything shrinks a little with the screen so the bar never overflows */
+  .nav__logo { font-size: clamp(24px, 2.9vw, 32px); letter-spacing: 1px; white-space: nowrap; }
+  .nav__list { gap: clamp(14px, 2.3vw, 26px); margin-left: clamp(14px, 2vw, 22px); }
+  .nav__link { font-size: clamp(14px, 1.4vw, 15px); white-space: nowrap; }
+  .nav__link.active::after { bottom: -28px; }
+  .nav__theme { font-size: 14px; gap: clamp(6px, 0.8vw, 8px); padding-left: 12px; }
+  .nav__cta {
+    width: auto;
+    height: 48px;
+    padding: 0 clamp(14px, 2vw, 24px);
+    margin-left: clamp(10px, 1.6vw, 18px);
+    font-size: clamp(15px, 1.65vw, 18px);
+  }
+}
+
+/* ----- iPad portrait / tablets / phones: hamburger menu ----- */
+@media (max-width: 900px) {
+  .header { top: 20px; padding: 0 20px; }
+  .nav { height: 72px; padding: 0 13px 0 24px; }
+  .nav__logo { font-size: 30px; }
+
+  /* the three-line button */
+  .nav__burger {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    margin-left: 12px;
+    border-radius: 50%;
+    background: #242121;
+    transition: background 0.3s;
+  }
+  .nav__burger:hover { background: var(--accent); }
+  .nav__burger span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.3s, opacity 0.2s;
+  }
+  .nav__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .nav__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  /* tablet: Contact Me stays in the bar, the menu copy is hidden */
+  .nav__cta--bar { display: flex; margin-left: auto; height: 46px; padding: 0 22px; font-size: 17px; }
+  .nav__cta--menu { display: none; }
+
+  /* the dropdown panel */
+  .nav__menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 28px 22px;
+    max-height: calc(100dvh - 130px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--menu-bg);
+    border: 2px solid var(--pill-border);
+    border-radius: 32px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+  }
+  .nav__menu.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* links stacked, easy to tap (44px+ tall) */
+  .nav__list { flex-direction: column; gap: 0; margin: 0; }
+  .nav__list li + li { border-top: 1px solid var(--line); }
+  .nav__link { display: block; padding: 15px 4px; font-size: 18px; }
+  .nav__link.active { color: var(--accent); }
+  .nav__link.active::after { display: none; }
+
+  .nav__theme {
+    margin-left: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    gap: 12px;
+  }
+}
+
+/* ----- phones ----- */
+@media (max-width: 599px) {
+  .header { top: 12px; padding: 0 12px; }
+  .nav { height: 64px; padding: 0 9px 0 20px; }
+  .nav__logo { font-size: 26px; letter-spacing: 1px; }
+
+  .nav__burger { margin-left: auto; }
+  .nav__cta--bar { display: none; }
+  .nav__cta--menu {
+    display: flex;
+    width: 100%;
+    height: 52px;
+    margin: 6px 0 0;
+    font-size: 18px;
+  }
+  .nav__menu { padding: 8px 20px 20px; border-radius: 28px; }
+}
+
+/* ----- very small phones (iPhone SE, 320-360px) ----- */
+@media (max-width: 360px) {
+  .nav { padding-left: 16px; }
+  .nav__logo { font-size: 22px; }
+}
+
+/* people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu, .nav__burger span { transition: none; }
+}
+
+/* =========================================================
+   SCROLL TRANSITIONS
+   1. Reveal   : things ease in as they enter the screen (data-reveal in the HTML)
+   2. Depth    : orbs, glows and dots drift at different speeds while you scroll
+   3. Hand-off : a section softly dims as it leaves while the next one arrives
+   4. Seams    : a glowing row of seven dots marks the boundary between sections
+   Everything is switched off for people who ask for reduced motion.
+   ========================================================= */
+
+/* ---------- 1. REVEAL ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.9s, 1.1s, 0.9s;
+  transition-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 90ms);
+  will-change: opacity, transform;
+}
+.js [data-reveal="up"]    { transform: translateY(46px); filter: blur(8px); }
+.js [data-reveal="left"]  { transform: translateX(calc(-70 * var(--u, 1))); }
+.js [data-reveal="right"] { transform: translateX(calc(70 * var(--u, 1))); }
+.js [data-reveal="zoom"]  { transform: scale(0.55); }
+.js [data-reveal="orb"]   { transform: translateY(70px) scale(0.88); transition-duration: 1.2s, 1.5s, 0.9s; }
+.js [data-reveal="spin"]  { transform: rotate(-140deg) scale(0.3); }
+.js [data-reveal="fade"]  { transition-duration: 1.4s, 1.1s, 0.9s; }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal="up"].is-visible { filter: blur(0); }
+
+@media (max-width: 900px) {
+  .js .project[data-reveal="left"]  { transform: translateX(-40px); }
+  .js .project[data-reveal="right"] { transform: translateX(40px); }
+}
+
+/* the divider container itself never hides, only its parts animate */
+.js [data-reveal="seam"] { opacity: 1; transform: none; will-change: auto; }
+
+/* page titles are split into words by the script and rise one by one */
+.word { display: inline-block; }
+.word + .word { margin-left: 0.28em; }
+
+/* skill dots fill from left to right after their row appears */
+.skill__level::before {
+  transition: width 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) calc(var(--delay, 0ms) + var(--i, 0) * 90ms + 450ms);
+}
+.js .skill:not(.is-visible) .skill__level::before { width: 0; }
+.skill.is-done .skill__level::before { transition: none; }
+
+/* the big orbs float gently once they have arrived */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(calc(var(--float, 14) * -1 * var(--u))); }
+}
+[data-float]:not([data-reveal]) { animation: float 9s ease-in-out infinite; }
+.home__orb-mini[data-float]:not([data-reveal]) { animation-duration: 6.5s; animation-delay: -2s; }
+
+/* ---------- 2. DEPTH (the script sets --sp: 0 when a section is centered on screen) ---------- */
+.home__title           { translate: 0 calc(var(--sp, 0) * 40 * var(--u)); }
+.home__orb             { translate: 0 calc(var(--sp, 0) * -90 * var(--u)); }
+.home__orb-mini        { translate: 0 calc(var(--sp, 0) * -170 * var(--u)); }
+.home__curves          { translate: 0 calc(var(--sp, 0) * -50 * var(--u)); }
+.about__photo          { translate: 0 calc(var(--sp, 0) * -40 * var(--u)); }
+.about__orb            { translate: 0 calc(var(--sp, 0) * -150 * var(--u)); }
+.about__title          { translate: 0 calc(var(--sp, 0) * 30 * var(--u)); }
+.about__glow--left     { translate: 0 calc(var(--sp, 0) * 120 * var(--u)); }
+.about__glow--right    { translate: 0 calc(var(--sp, 0) * -120 * var(--u)); }
+.about__dots           { translate: 0 calc(var(--sp, 0) * 70 * var(--u)); }
+.skills__title         { translate: 0 calc(var(--sp, 0) * 30 * var(--u)); }
+.skills__glow          { translate: 0 calc(var(--sp, 0) * 140 * var(--u)); }
+.projects__glow--left  { translate: 0 calc(var(--sp, 0) * 120 * var(--u)); }
+.projects__glow--right { translate: 0 calc(var(--sp, 0) * -120 * var(--u)); }
+.projects__dots--1,
+.projects__dots--3     { translate: 0 calc(var(--sp, 0) * -70 * var(--u)); }
+.projects__dots--2,
+.projects__dots--4     { translate: 0 calc(var(--sp, 0) * 70 * var(--u)); }
+.projects__x           { translate: 0 calc(var(--sp, 0) * 60 * var(--u)); }
+.contact__glow         { translate: 0 calc(var(--sp, 0) * 120 * var(--u)); }
+.contact__shapes       { translate: 0 calc(var(--sp, 0) * 50 * var(--u)); }
+.contact__dots         { translate: 0 calc(var(--sp, 0) * -70 * var(--u)); }
+
+/* ---------- 3. HAND-OFF (--leave goes from 0 to 1 as a section scrolls away) ---------- */
+main > section { opacity: calc(1 - var(--leave, 0) * 0.65); }
+
+/* ---------- 4. SEAMS ---------- */
+.seam {
+  position: relative;
+  z-index: 4;
+  height: 0;
+  pointer-events: none;
+}
+.seam__inner {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: min(680px, 86vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+}
+.seam__line {
+  flex: 1;
+  height: 1px;
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) 0.15s;
+}
+.seam__line--l { transform-origin: right center; background: linear-gradient(90deg, transparent, rgba(242, 55, 246, 0.9)); }
+.seam__line--r { transform-origin: left center;  background: linear-gradient(90deg, rgba(242, 55, 246, 0.9), transparent); }
+.seam__dot {
+  width: clamp(8px, 1.1vw, 12px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 0, 240, 0.25);
+  transform: scale(0.6);
+  transition: background 0.5s, box-shadow 0.5s, transform 0.5s;
+  transition-delay: calc(var(--i) * 110ms + 250ms);
+}
+.seam.is-visible .seam__line { transform: scaleX(1); }
+.seam.is-visible .seam__dot {
+  background: #ff00f0;
+  box-shadow: 0 0 14px rgba(255, 0, 240, 0.75);
+  transform: scale(1);
+  animation: seam-pulse 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 160ms + 1.8s);
+}
+@keyframes seam-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+/* ---------- reduced motion: show everything at once, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .js .skill:not(.is-visible) .skill__level::before { width: calc(var(--step) * var(--level)); }
+  .skill__level::before, .seam__line, .seam__dot { transition: none; }
+  .seam__line { transform: scaleX(1); }
+  .seam__dot { background: #ff00f0; transform: none; }
+  [data-float]:not([data-reveal]), .seam.is-visible .seam__dot { animation: none; }
+  main > section { opacity: 1; }
+}
+
+/* =========================================================
+   LIGHT THEME: a few pieces that need more than a color swap
+   ========================================================= */
+/* the decorative glows are toned down so the page stays light */
+html[data-theme="light"] .skills__glow,
+html[data-theme="light"] .projects__glow,
+html[data-theme="light"] .about__glow,
+html[data-theme="light"] .contact__glow { opacity: 0.55; }
+/* card text sits partly on the cards, so give it a soft light halo */
+html[data-theme="light"] .project__text { text-shadow: 0 0 12px rgba(247, 242, 252, 0.9); }
+/* the blue dot grids are a bit stronger on white */
+html[data-theme="light"] .projects__dots,
+html[data-theme="light"] .about__dots,
+html[data-theme="light"] .contact__dots { filter: saturate(1.4) brightness(0.9); }
+
+/* =========================================================
+   THEME SWITCH ANIMATION
+   main.js adds .theme-switching to <html> for a moment while the theme
+   changes, so colors fade smoothly instead of jumping. (In browsers that
+   support View Transitions the whole page also cross-fades, which covers
+   the gradients that CSS cannot fade.)
+   ========================================================= */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    color 0.5s ease,
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    fill 0.5s ease,
+    stroke 0.5s ease,
+    box-shadow 0.5s ease,
+    opacity 0.5s ease !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.55s;
+  animation-timing-function: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after { transition: none !important; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
+}
