@@ -13,7 +13,7 @@
  */
 
 // ===== CHANGE THIS: the address that receives the messages =====
-const MY_EMAIL = "you@example.com";
+const MY_EMAIL = "gninguealiou102@gmail.com";
 
 const SHEET_NAME = "Messages";
 const HEADERS = ["Date", "Name", "Email", "Message"];
