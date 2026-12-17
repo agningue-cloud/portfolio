@@ -4,7 +4,7 @@ My personal portfolio website, with a working contact form that saves messages t
 
 **Live site:** https://agningue-cloud.github.io/portfolio/
 
-![Portfolio homepage](docs/screenshot.png)
+![Portfolio homepage](screenshot.png)
 
 ## Tech stack
 
